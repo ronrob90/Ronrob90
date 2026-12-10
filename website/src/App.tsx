@@ -19,8 +19,8 @@ export default function App() {
             RR
           </a>
           <nav className="navlinks" aria-label="Main navigation">
-            <a href="#projects">Projects</a>
             <a href="#research">Research</a>
+            <a href="#projects">Projects</a>
             <a href="#contact">Contact</a>
           </nav>
         </div>
@@ -30,16 +30,18 @@ export default function App() {
           <div>
             <p className="eyebrow">Wilmington, Delaware</p>
             <h1>Ronald Roberts</h1>
-            <p className="subtitle">Software developer | Independent financial risk research</p>
+            <p className="subtitle">Independent financial risk researcher | Software developer</p>
             <p className="lead">
-              I build practical applications and tools for working with data. Explore my projects,
-              try the demos, and see how I approach API integration, data validation, and clear
-              workflows. My independent research explores financial stability and emerging
-              technology.
+              I explore financial stability, macroeconomics, emerging technology and model risk.
+              My work combines research questions, evidence review, scenario analysis and software
+              development, with a focus on data integrity and transparent assumptions.
             </p>
             <div className="ctaRow">
-              <a className="btn primary" href="#projects">
-                Explore my work
+              <a className="btn primary" href="#research">
+                Explore my research
+              </a>
+              <a className="btn" href="#projects">
+                View technical projects
               </a>
               <a className="btn" href={PROFILE}>
                 GitHub
@@ -50,17 +52,18 @@ export default function App() {
             </div>
           </div>
           <div className="card hero-feature">
-            <p className="eyebrow">Featured project</p>
-            <h2>When can you trust a data snapshot?</h2>
+            <p className="eyebrow">Featured experimental research</p>
+            <h2>Post-quantum cryptography and financial stability</h2>
             <p className="cardText">
-              The Kalshi monitor checks the active contract, timestamps, and quote consistency
-              before displaying data for analysis.
+              A preliminary signature benchmark and synthetic liquidity stress model explore the
+              operational implications of cryptographic migration.
             </p>
-            <a className="text-link" href="/demos/kalshi/">
-              Try the sample-data demo →
+            <a className="text-link" href="#post-quantum">
+              Read the evidence and limitations →
             </a>
           </div>
         </section>
+        <ResearchSection />
         <section id="projects" className="section">
           <div className="sectionHead">
             <h2>Selected projects</h2>
@@ -72,7 +75,6 @@ export default function App() {
             ))}
           </div>
         </section>
-        <ResearchSection />
         <section id="contact" className="section">
           <h2>Let’s connect</h2>
           <div className="card">
