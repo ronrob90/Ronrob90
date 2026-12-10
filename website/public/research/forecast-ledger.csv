@@ -1,0 +1,3 @@
+series_id,record_type,scenario_date,publication_date,target_date,asset,central_value,unit,provenance,validation_status
+BTC-20261231,original,2026-11-30,2026-12-10,2026-12-31,Bitcoin,53500,USD,December 3 revised research sample (historical AI-generated scenario),pending outcome; retrospectively recovered
+BTC-20261231,revision,2026-12-03,2026-12-10,2026-12-31,Bitcoin,47500,USD,December 3 revised research sample (historical AI-generated scenario),pending outcome; retrospectively recovered

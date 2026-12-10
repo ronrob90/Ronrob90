@@ -1,0 +1,11 @@
+Original run — 2026-12-03
+OpenSSL 3.5.5 27 Jan 2026
+Architecture: x86_64
+Model name: AMD EPYC 9V74 80-Core Processor
+
+Repeat run — 2026-12-10
+OpenSSL 3.5.5 27 Jan 2026
+Architecture: x86_64
+Model name: INTEL(R) XEON(R) PLATINUM 8573C
+
+Both runs were AI-executed. Independent author reproduction remains pending.

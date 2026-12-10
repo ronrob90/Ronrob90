@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Post-Quantum Cryptography and Financial Stability | Ronald Roberts</title>
+    <link rel="stylesheet" href="/research/report.css" />
+  </head>
+  <body>
+    <nav class="actions" aria-label="Report actions">
+      <a href="/#research">← Portfolio</a>
+      <button type="button" onclick="window.print()">Print / save as PDF</button>
+    </nav>
+    <main>
+      <header>
+        <p class="eyebrow">Ronald Roberts · Independent research</p>
+        <h1>Post-Quantum Cryptography and Financial Stability</h1>
+      </header>
+      <p class="meta">Cybersecurity / financial stability · Updated December 10, 2026 · Measured experiment and repeat run</p>
+<h2>Research question</h2><p>Could accelerated cryptographic migration introduce operational friction, and could security anxiety create liquidity pressure without a confirmed breach?</p>
+<h2>Evidence and findings</h2><ul><li>A local OpenSSL 3.5.5 component benchmark executed 24,000 signing and 24,000 verification operations across four algorithms. All valid verifications passed.</li><li>ML-DSA-65 median round-mean signing latency was about 43.6 times ECDSA P-256 in this environment. Its mean signature size was 3,309 bytes versus about 71 bytes for ECDSA.</li><li>Altered messages and incorrect keys were rejected in all 12 tests each; six legacy ECDSA-to-ML-DSA incompatibility tests rejected the signature as expected.</li><li>In a separate synthetic bank stress model, a $100 billion deposit base, $15 billion cash buffer and $20 billion saleable assets discounted by 15% leave an $8 billion funding gap after 40% withdrawals and no emergency borrowing.</li><li>Published central-bank research supports the plausibility of payment disruption and liquidity spillovers, while also documenting successful containment.</li></ul>
+
+<h2>Signature benchmark: original and repeat run</h2><table><thead><tr><th scope="col">Algorithm</th><th scope="col">Dec 3 sign µs</th><th scope="col">Dec 3 verify µs</th><th scope="col">Dec 10 sign µs</th><th scope="col">Dec 10 verify µs</th><th scope="col">Signature bytes</th></tr></thead><tbody><tr><th scope="row">ECDSA P-256</th><td>22.119</td><td>63.337</td><td>36.334</td><td>105.815</td><td>~71</td></tr><tr><th scope="row">RSA-2048</th><td>259.021</td><td>18.794</td><td>497.514</td><td>30.491</td><td>256</td></tr><tr><th scope="row">ML-DSA-44</th><td>607.451</td><td>118.076</td><td>829.881</td><td>165.653</td><td>2420</td></tr><tr><th scope="row">ML-DSA-65</th><td>964.619</td><td>179.920</td><td>1448.967</td><td>244.559</td><td>3309</td></tr></tbody></table><p>Median round-mean timing. Both runs used OpenSSL 3.5.5 runtime, three rounds, four algorithms, and 2,000 operations per round. Original environment: AMD EPYC 9V74; repeat: Intel Xeon Platinum 8573C. In the repeat, all 24,000 valid verifications and all applicable negative checks passed. Timings changed with environment. AI reran the original code; Ronald's independent reproduction remains pending.</p><p><a href="/research/benchmark-summary.csv">Original summary</a> · <a href="/research/benchmark-results.csv">Original raw round results</a> · <a href="/research/benchmark-rerun.csv">Repeat-run round results</a> · <a href="/research/benchmark.c">Benchmark source</a> · <a href="/research/pqc-methodology.html">Replication instructions</a></p>
+<h2>Method</h2><p>Three rounds of 2,000 signs and 2,000 verifies per algorithm per round, using synthetic 256-byte messages. Median of round means includes context setup and teardown, excludes key generation. Verification repeats the last signature in each round. Separately, 54 deterministic liquidity scenarios vary withdrawals, asset discounts and borrowing.</p>
+<h2>Limitations and alternative explanations</h2><p>Algorithms differ in security levels. Local latency is not production payment throughput. Liquidity scenarios are synthetic, omit inflows and capital requirements, and are not probability estimates. No bank run or practical cryptographic compromise was demonstrated. AI executed the benchmark; independent author reproduction is pending.</p>
+<h2>Research contribution</h2><p>Ronald Roberts directed the research questions, challenged assumptions and identified alternative explanations. Generative AI assisted source discovery, synthesis, scenario design and drafting, and wrote and ran the preliminary cryptography experiment. Independent author reproduction and verification remain pending. These independent research samples are not peer-reviewed or investment advice.</p>
+<h2>Sources</h2><ol><li><a href="https://csrc.nist.gov/News/2024/postquantum-cryptography-fips-approved/">NIST — approved post-quantum standards</a><small>https://csrc.nist.gov/News/2024/postquantum-cryptography-fips-approved/</small></li><li><a href="https://www.bis.org/publications/project-leap-phase-2-quantum-proofing-payment-systems">BIS — Project Leap Phase 2</a><small>https://www.bis.org/publications/project-leap-phase-2-quantum-proofing-payment-systems</small></li><li><a href="https://www.federalreserve.gov/econres/feds/cyberattacks-and-financial-stability-evidence-from-a-natural-experiment.htm">Federal Reserve — cyberattacks and financial stability</a><small>https://www.federalreserve.gov/econres/feds/cyberattacks-and-financial-stability-evidence-from-a-natural-experiment.htm</small></li><li><a href="https://www.imf.org/en/blogs/articles/2024/04/09/rising-cyber-threats-pose-serious-concerns-for-financial-stability">IMF — cyber threats and financial stability</a><small>https://www.imf.org/en/blogs/articles/2024/04/09/rising-cyber-threats-pose-serious-concerns-for-financial-stability</small></li></ol>
+    </main>
+  </body>
+</html>

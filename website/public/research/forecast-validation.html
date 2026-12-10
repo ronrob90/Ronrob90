@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Evaluating AI-Generated Financial Forecasts for Bias and Accuracy | Ronald Roberts</title>
+    <link rel="stylesheet" href="/research/report.css" />
+  </head>
+  <body>
+    <nav class="actions" aria-label="Report actions">
+      <a href="/#research">← Portfolio</a>
+      <button type="button" onclick="window.print()">Print / save as PDF</button>
+    </nav>
+    <main>
+      <header>
+        <p class="eyebrow">Ronald Roberts · Independent research</p>
+        <h1>Evaluating AI-Generated Financial Forecasts for Bias and Accuracy</h1>
+      </header>
+      <p class="meta">Model risk / financial technology · December 3, 2026 · Proposed validation protocol</p>
+<h2>Research question</h2><p>Does a forecasting model independently predict outcomes, or simply reproduce market-implied probabilities?</p>
+<h2>Evidence and findings</h2><ul><li>The read-only Kalshi BRTI monitor illustrates the importance of contract identity, freshness checks and settlement-specific arithmetic.</li><li>For exactly 60 equally weighted samples and threshold K, after n observed samples with sum S, the remaining average required to reach K is (60K − S) / (60 − n). Contract rules and official outcomes control.</li><li>In a two-observation synthetic example, Brier loss was 0.26 for a market benchmark and 0.34 for the model. Higher confidence alone does not demonstrate skill.</li></ul>
+
+
+<h2>Method</h2><p>Compare quote-free, quote-aware and market-implied baselines on chronological holdouts. Preserve revisions and abstentions; assess calibration, Brier score, log loss and block-bootstrap uncertainty.</p>
+<h2>Limitations and alternative explanations</h2><p>No out-of-sample backtest or profitability result is claimed. The worked example is synthetic. Regulatory guidance is conceptual context rather than a compliance claim.</p>
+<h2>Research contribution</h2><p>Ronald Roberts directed the research questions, challenged assumptions and identified alternative explanations. Generative AI assisted source discovery, synthesis, scenario design and drafting, and wrote and ran the preliminary cryptography experiment. Independent author reproduction and verification remain pending. These independent research samples are not peer-reviewed or investment advice.</p>
+<h2>Sources</h2><ol><li><a href="https://help.kalshi.com/en/articles/13823838-crypto-markets">Kalshi — crypto market settlement definitions</a><small>https://help.kalshi.com/en/articles/13823838-crypto-markets</small></li><li><a href="https://www.federalreserve.gov/supervisionreg/srletters/SR2602.htm">Federal Reserve — SR 26-2 model risk guidance</a><small>https://www.federalreserve.gov/supervisionreg/srletters/SR2602.htm</small></li><li><a href="https://github.com/ronrob90/Ronrob90/tree/main/projects/kalshi-brti-monitor">Kalshi BRTI monitor source</a><small>https://github.com/ronrob90/Ronrob90/tree/main/projects/kalshi-brti-monitor</small></li></ol>
+    </main>
+  </body>
+</html>

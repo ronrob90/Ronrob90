@@ -1,0 +1,5 @@
+index,algorithm,sign_median_round_mean_us,verify_median_round_mean_us,signature_mean_bytes,valid_verifications,sign_ops,verify_ops,extra_signature_GB_per_million_vs_ecdsa
+0,RSA-2048,259.021,18.794,256.0,6000,6000,6000,0.185
+1,ECDSA-P256,22.119,63.337,70.986,6000,6000,6000,0.0
+2,ML-DSA-44,607.451,118.076,2420.0,6000,6000,6000,2.349
+3,ML-DSA-65,964.619,179.92,3309.0,6000,6000,6000,3.238
