@@ -19,7 +19,8 @@ const methodology = [
   "Generative AI is incorporated into my research workflow to support information gathering, analytical development, experimental implementation, and technical documentation.",
   "Each study emphasizes methodological transparency, reproducibility, data integrity, and the objective evaluation of evidence.",
 ];
-const disclaimer = "Research published on this website is independent, informational in nature, and does not constitute investment advice. Findings have not undergone formal academic peer review.";
+const disclaimer =
+  "Research published on this website is independent, informational in nature, and does not constitute investment advice. Findings have not undergone formal academic peer review.";
 
 const notes: Note[] = [
   {

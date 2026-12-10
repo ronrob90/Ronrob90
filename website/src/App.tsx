@@ -93,7 +93,10 @@ export default function App() {
         </section>
         <footer className="footer">
           <p>© {new Date().getFullYear()} Ronald Roberts</p>
-          <p className="research-disclaimer">Research published on this website is independent, informational in nature, and does not constitute investment advice. Findings have not undergone formal academic peer review.</p>
+          <p className="research-disclaimer">
+            Research published on this website is independent, informational in nature, and does not
+            constitute investment advice. Findings have not undergone formal academic peer review.
+          </p>
         </footer>
       </main>
     </div>
