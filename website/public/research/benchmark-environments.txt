@@ -8,4 +8,4 @@ OpenSSL 3.5.5 27 Jan 2026
 Architecture: x86_64
 Model name: INTEL(R) XEON(R) PLATINUM 8573C
 
-Both runs were AI-executed. Ronald confirms independent reproduction; the measurements shown are the documented AI-executed runs.
+Both runs were AI-executed. I independently reproduced the experiment and verified the findings; the measurements shown are the documented AI-executed runs.

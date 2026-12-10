@@ -13,8 +13,13 @@ type Note = {
   sources: Source[];
 };
 
-const disclosure =
-  "Ronald Roberts directed the research questions, challenged assumptions and identified alternative explanations. Generative AI assisted source discovery, synthesis, scenario design and drafting, and wrote and ran the preliminary cryptography experiment. Ronald has confirmed that he independently reproduced the research experiments and verified the findings. The published benchmark figures are from the documented AI-executed runs; his separate run is not tabulated here. This independent research is intended for informational purposes and has not been peer-reviewed.";
+const methodology = [
+  "My research combines independent critical thinking, quantitative analysis, experimental testing, and evidence-based evaluation to investigate emerging financial, economic, and technological risks.",
+  "I develop research hypotheses, evaluate competing explanations, challenge assumptions, and independently reproduce experiments and verify findings.",
+  "Generative AI is incorporated into my research workflow to support information gathering, analytical development, experimental implementation, and technical documentation.",
+  "Each study emphasizes methodological transparency, reproducibility, data integrity, and the objective evaluation of evidence.",
+];
+const disclaimer = "Research published on this website is independent, informational in nature, and does not constitute investment advice. Findings have not undergone formal academic peer review.";
 
 const notes: Note[] = [
   {
@@ -70,12 +75,12 @@ const notes: Note[] = [
       "Altered messages and incorrect keys were rejected in all 12 tests each; six legacy ECDSA-to-ML-DSA incompatibility tests rejected the signature as expected.",
       "In a separate synthetic bank stress model, a $100 billion deposit base, $15 billion cash buffer and $20 billion saleable assets discounted by 15% leave an $8 billion funding gap after 40% withdrawals and no emergency borrowing.",
       "Published central-bank research supports the plausibility of payment disruption and liquidity spillovers, while also documenting successful containment.",
-      "On December 10, AI reran the original benchmark on an Intel Xeon environment using OpenSSL 3.5.5. All 24,000 valid verifications and applicable negative checks again passed. Median signing latencies changed: ECDSA 36.334 µs, RSA 497.514 µs, ML-DSA-44 829.881 µs, and ML-DSA-65 1448.967 µs. These measurements document the two AI-executed runs, not Ronald's separate independent reproduction.",
+      "On December 10, the AI-assisted benchmark was rerun on an Intel Xeon environment using OpenSSL 3.5.5. All 24,000 valid verifications and applicable negative checks again passed. Median signing latencies changed: ECDSA 36.334 µs, RSA 497.514 µs, ML-DSA-44 829.881 µs, and ML-DSA-65 1448.967 µs. The table documents the two AI-executed runs; my independent reproduction is not tabulated.",
     ],
     method:
       "Three rounds of 2,000 signs and 2,000 verifies per algorithm per round, using synthetic 256-byte messages. Median of round means includes context setup and teardown, excludes key generation. Verification repeats the last signature in each round. Separately, 54 deterministic liquidity scenarios vary withdrawals, asset discounts and borrowing.",
     limits:
-      "Algorithms differ in security levels. Local latency is not production payment throughput. Liquidity scenarios are synthetic, omit inflows and capital requirements, and are not probability estimates. No bank run or practical cryptographic compromise was demonstrated. AI executed the documented benchmark runs; Ronald confirms separate independent reproduction.",
+      "Algorithms differ in security levels. Local latency is not production payment throughput. Liquidity scenarios are synthetic, omit inflows and capital requirements, and are not probability estimates. No bank run or practical cryptographic compromise was demonstrated. The preliminary benchmark code and the two tabulated runs were AI-generated and AI-executed. I independently reproduced the experiment and verified the findings; my separate timing data are not included.",
     sources: [
       {
         label: "NIST — approved post-quantum standards",
@@ -275,7 +280,8 @@ function downloadNote(note: Note) {
     "Method: " + note.method,
     "Limitations: " + note.limits,
     "",
-    disclosure,
+    ...methodology,
+    disclaimer,
     "",
     "Sources",
     ...note.sources.map((source) => source.label + ": " + source.url),
@@ -481,8 +487,12 @@ export function ResearchSection() {
         ))}
       </div>
       <details className="card case-study contribution">
-        <summary>Research contribution, AI assistance and methodology</summary>
-        <p className="cardText">{disclosure}</p>
+        <summary>Research Approach &amp; Methodology</summary>
+        <div className="methodology-copy">
+          {methodology.map((paragraph) => (
+            <p key={paragraph}>{paragraph}</p>
+          ))}
+        </div>
       </details>
       <section className="section" id="research-updates" aria-labelledby="updates-heading">
         <h2 id="updates-heading">Market Intelligence &amp; Research Updates</h2>

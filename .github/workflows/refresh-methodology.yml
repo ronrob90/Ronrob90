@@ -1,0 +1,44 @@
+name: Refresh methodology reports
+on:
+  push:
+    branches: [feature/research-methodology-polish]
+permissions:
+  contents: read
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: npx --no-install prettier --write website/src/App.tsx website/src/App.css website/src/components/ResearchSection.tsx website/public/research/reproduce.mjs
+      - run: |
+          set -e
+          python3 -m http.server 8765 --bind 127.0.0.1 --directory website/public >/tmp/research-http.log 2>&1 &
+          server=$!
+          trap 'kill "$server" || true' EXIT
+          for attempt in 1 2 3 4 5; do
+            if curl -fsS http://127.0.0.1:8765/research/post-quantum.html >/dev/null; then break; fi
+            sleep 1
+          done
+          browser="$(command -v google-chrome || command -v chromium || command -v chromium-browser)"
+          for name in too-strategic-to-fail post-quantum ai-infrastructure-debt labor-market bitcoin-capitulation macro-outlook forecast-validation; do
+            "$browser" --headless --no-sandbox --disable-dev-shm-usage --disable-gpu --no-pdf-header-footer --print-to-pdf="$PWD/website/public/research/$name.pdf" "http://127.0.0.1:8765/research/$name.html" >/tmp/chrome-$name.log 2>&1
+            test -s "website/public/research/$name.pdf"
+          done
+          python3 - <<'PY'
+          import base64, subprocess
+          from pathlib import Path
+          for name in subprocess.check_output(['git','diff','--name-only'],text=True).splitlines():
+              if not name.startswith('website/'):
+                  continue
+              raw=Path(name).read_bytes()
+              if name.endswith('.pdf'): assert raw.startswith(b'%PDF-')
+              b=base64.b64encode(raw).decode()
+              parts=[b[i:i+3000] for i in range(0,len(b),3000)]
+              for i,p in enumerate(parts): print(f'METHOD_BLOB {name} {i+1}/{len(parts)} {p}')
+          PY
