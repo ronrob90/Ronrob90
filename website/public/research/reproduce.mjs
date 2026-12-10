@@ -1,7 +1,7 @@
 // Run with Node.js 22: node reproduce.mjs
 // Source: NVIDIA Form 10-Q for quarter ended October 25, 2026, Notes 7, 10, 13.
 // https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/nvda-20261025.htm
-// AI-assisted transcription and calculation; author confirms independent replication and verification.
+// AI-assisted transcription and calculation; independently reproduced and verified by the author.
 import assert from "node:assert/strict";
 
 const percent = (part, total) => (100 * part) / total;
