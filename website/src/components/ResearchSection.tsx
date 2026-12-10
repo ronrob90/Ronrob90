@@ -169,7 +169,10 @@ const notes: Note[] = [
         url: "https://www.theblock.co/news/markets/2026-12-03-bitcoin-plunges-15-amid-renewed-cryptography-warnings-as-liquidations-top-2-billion-449627",
       },
       { label: "Farside Investors — Bitcoin ETF flows", url: "https://farside.co.uk/btc/" },
-      { label: "FRED — Coinbase Bitcoin price series", url: "https://fred.stlouisfed.org/series/CBBTCUSD" },
+      {
+        label: "FRED — Coinbase Bitcoin price series",
+        url: "https://fred.stlouisfed.org/series/CBBTCUSD",
+      },
     ],
   },
   {
@@ -198,8 +201,14 @@ const notes: Note[] = [
         label: "FRED — CCC and lower credit spreads",
         url: "https://fred.stlouisfed.org/series/BAMLH0A3HYC",
       },
-      { label: "FRED — broad high-yield spread", url: "https://fred.stlouisfed.org/series/BAMLH0A0HYM2" },
-      { label: "Atlanta Fed — GDPNow vintages", url: "https://www.atlantafed.org/research-and-data/data/gdpnow/current-and-past-gdpnow-commentaries" },
+      {
+        label: "FRED — broad high-yield spread",
+        url: "https://fred.stlouisfed.org/series/BAMLH0A0HYM2",
+      },
+      {
+        label: "Atlanta Fed — GDPNow vintages",
+        url: "https://www.atlantafed.org/research-and-data/data/gdpnow/current-and-past-gdpnow-commentaries",
+      },
     ],
   },
   {
@@ -254,7 +263,11 @@ function downloadNote(note: Note) {
     ...note.findings.map((finding) => "- " + finding),
     "",
     ...(note.id === "post-quantum"
-      ? ["Benchmark: algorithm / sign us / verify us / signature bytes", ...measurements.map((row) => row.join(" / ")), ""]
+      ? [
+          "Benchmark: algorithm / sign us / verify us / signature bytes",
+          ...measurements.map((row) => row.join(" / ")),
+          "",
+        ]
       : []),
     "Method: " + note.method,
     "Limitations: " + note.limits,
@@ -278,19 +291,25 @@ function ResearchCard({ note }: { note: Note }) {
       <p className="eyebrow">{note.category}</p>
       <h3 className="cardTitle">{note.title}</h3>
       <p className="cardText">{note.question}</p>
-      <p className="muted">{note.date} · {note.status}</p>
+      <p className="muted">
+        {note.date} · {note.status}
+      </p>
       <details className="case-study">
         <summary>Read findings and methodology</summary>
         <h4>Key findings</h4>
         <ul>
-          {note.findings.map((finding) => <li key={finding}>{finding}</li>)}
+          {note.findings.map((finding) => (
+            <li key={finding}>{finding}</li>
+          ))}
         </ul>
         {note.id === "post-quantum" && (
           <>
             <h4>Measured signature benchmark</h4>
             <div style={{ overflowX: "auto" }}>
               <table>
-                <caption>Median round-mean latencies in microseconds; mean signature size in bytes.</caption>
+                <caption>
+                  Median round-mean latencies in microseconds; mean signature size in bytes.
+                </caption>
                 <thead>
                   <tr>
                     <th scope="col">Algorithm</th>
@@ -303,7 +322,9 @@ function ResearchCard({ note }: { note: Note }) {
                   {measurements.map((row) => (
                     <tr key={row[0]}>
                       <th scope="row">{row[0]}</th>
-                      {row.slice(1).map((value, index) => <td key={index}>{value}</td>)}
+                      {row.slice(1).map((value, index) => (
+                        <td key={index}>{value}</td>
+                      ))}
                     </tr>
                   ))}
                 </tbody>
@@ -318,10 +339,19 @@ function ResearchCard({ note }: { note: Note }) {
         <h4>Sources</h4>
         <ul>
           {note.sources.map((source) => (
-            <li key={source.url}><a className="text-link" href={source.url}>{source.label} ↗</a></li>
+            <li key={source.url}>
+              <a className="text-link" href={source.url}>
+                {source.label} ↗
+              </a>
+            </li>
           ))}
         </ul>
-        <button type="button" className="btn" style={{ color: "inherit", cursor: "pointer" }} onClick={() => downloadNote(note)}>
+        <button
+          type="button"
+          className="btn"
+          style={{ color: "inherit", cursor: "pointer" }}
+          onClick={() => downloadNote(note)}
+        >
           Download research note (.txt)
         </button>
       </details>
@@ -348,7 +378,9 @@ export function ResearchSection() {
         <ResearchCard note={notes[0]} />
       </div>
       <div className="grid">
-        {notes.slice(1).map((note) => <ResearchCard key={note.id} note={note} />)}
+        {notes.slice(1).map((note) => (
+          <ResearchCard key={note.id} note={note} />
+        ))}
       </div>
       <section className="section" id="research-updates" aria-labelledby="updates-heading">
         <h2 id="updates-heading">Market Intelligence &amp; Research Updates</h2>
@@ -356,25 +388,52 @@ export function ResearchSection() {
           <article className="card">
             <p className="eyebrow">December 9, 2026 · Monetary policy</p>
             <h3 className="cardTitle">Fed raises policy rate by 25 basis points</h3>
-            <p className="cardText">The new range is 4.00–4.25%. This warrants monitoring refinancing risk and labor demand, not assuming a recession.</p>
-            <a className="text-link" href="https://www.federalreserve.gov/monetarypolicy/fomcpresconf20261209.htm">FOMC materials ↗</a>
+            <p className="cardText">
+              The new range is 4.00–4.25%. This warrants monitoring refinancing risk and labor
+              demand, not assuming a recession.
+            </p>
+            <a
+              className="text-link"
+              href="https://www.federalreserve.gov/monetarypolicy/fomcpresconf20261209.htm"
+            >
+              FOMC materials ↗
+            </a>
           </article>
           <article className="card">
             <p className="eyebrow">December 9, 2026 · Governance</p>
             <h3 className="cardTitle">NVIDIA files delayed quarterly report</h3>
-            <p className="cardText">Material weaknesses remain disclosed. Management reports no resulting financial statement misstatement. The filing provides a new basis for monitoring remediation.</p>
-            <a className="text-link" href="https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/nvda-20261025.htm">SEC filing ↗</a>
+            <p className="cardText">
+              Material weaknesses remain disclosed. Management reports no resulting financial
+              statement misstatement. The filing provides a new basis for monitoring remediation.
+            </p>
+            <a
+              className="text-link"
+              href="https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/nvda-20261025.htm"
+            >
+              SEC filing ↗
+            </a>
           </article>
           <article className="card">
             <p className="eyebrow">December 4, 2026 · Employment</p>
             <h3 className="cardTitle">Payroll revisions warrant scrutiny</h3>
-            <p className="cardText">November payrolls were essentially unchanged and prior estimates were revised lower. Improvement in several household indicators provides important counterevidence.</p>
-            <a className="text-link" href="https://www.bls.gov/news.release/archives/empsit_12042026.htm">BLS release ↗</a>
+            <p className="cardText">
+              November payrolls were essentially unchanged and prior estimates were revised lower.
+              Improvement in several household indicators provides important counterevidence.
+            </p>
+            <a
+              className="text-link"
+              href="https://www.bls.gov/news.release/archives/empsit_12042026.htm"
+            >
+              BLS release ↗
+            </a>
           </article>
           <article className="card">
             <p className="eyebrow">December 3, 2026 · Experiment</p>
             <h3 className="cardTitle">Post-quantum benchmark</h3>
-            <p className="cardText">Component-level signing and verification measurements are available above, with explicit methodological limitations.</p>
+            <p className="cardText">
+              Component-level signing and verification measurements are available above, with
+              explicit methodological limitations.
+            </p>
             <a className="text-link" href="#post-quantum">Read benchmark findings →</a>
           </article>
         </div>
