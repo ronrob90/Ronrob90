@@ -1,0 +1,19 @@
+name: Research formatting diagnostic
+on:
+  push:
+    branches: [feature/research-portfolio-20261210]
+permissions:
+  contents: read
+jobs:
+  diff:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: npx --no-install prettier --write website/src/components/ResearchSection.tsx
+      - run: git diff -- website/src/components/ResearchSection.tsx
