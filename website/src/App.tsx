@@ -1,6 +1,7 @@
 import "./App.css";
 import { projects } from "./content/projects";
 import { ProjectCard } from "./components/ProjectCard";
+import { ResearchSection } from "./components/ResearchSection";
 
 const PROFILE = "https://github.com/ronrob90";
 const EMAIL = "RonaldR052390@gmail.com";
@@ -19,6 +20,7 @@ export default function App() {
           </a>
           <nav className="navlinks" aria-label="Main navigation">
             <a href="#projects">Projects</a>
+            <a href="#research">Research</a>
             <a href="#contact">Contact</a>
           </nav>
         </div>
@@ -28,11 +30,12 @@ export default function App() {
           <div>
             <p className="eyebrow">Wilmington, Delaware</p>
             <h1>Ronald Roberts</h1>
-            <p className="subtitle">Java and Spring Boot developer</p>
+            <p className="subtitle">Software developer | Independent financial risk research</p>
             <p className="lead">
               I build practical applications and tools for working with data. Explore my projects,
               try the demos, and see how I approach API integration, data validation, and clear
-              workflows.
+              workflows. My independent research explores financial stability and emerging
+              technology.
             </p>
             <div className="ctaRow">
               <a className="btn primary" href="#projects">
@@ -69,6 +72,7 @@ export default function App() {
             ))}
           </div>
         </section>
+        <ResearchSection />
         <section id="contact" className="section">
           <h2>Let’s connect</h2>
           <div className="card">
