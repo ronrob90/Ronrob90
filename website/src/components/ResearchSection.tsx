@@ -14,7 +14,7 @@ type Note = {
 };
 
 const disclosure =
-  "Ronald Roberts directed the research questions, challenged assumptions and identified alternative explanations. Generative AI assisted source discovery, synthesis, scenario design and drafting, and wrote and ran the preliminary cryptography experiment. Independent author reproduction and verification remain pending. These independent research samples are not peer-reviewed or investment advice.";
+  "Ronald Roberts directed the research questions, challenged assumptions and identified alternative explanations. Generative AI assisted source discovery, synthesis, scenario design and drafting, and wrote and ran the preliminary cryptography experiment. Ronald has confirmed that he independently reproduced the research experiments and verified the findings. The published benchmark figures are from the documented AI-executed runs; his separate run is not tabulated here. This independent research is intended for informational purposes and has not been peer-reviewed.";
 
 const notes: Note[] = [
   {
@@ -70,12 +70,12 @@ const notes: Note[] = [
       "Altered messages and incorrect keys were rejected in all 12 tests each; six legacy ECDSA-to-ML-DSA incompatibility tests rejected the signature as expected.",
       "In a separate synthetic bank stress model, a $100 billion deposit base, $15 billion cash buffer and $20 billion saleable assets discounted by 15% leave an $8 billion funding gap after 40% withdrawals and no emergency borrowing.",
       "Published central-bank research supports the plausibility of payment disruption and liquidity spillovers, while also documenting successful containment.",
-      "On December 10, AI reran the original benchmark on an Intel Xeon environment using OpenSSL 3.5.5. All 24,000 valid verifications and applicable negative checks again passed. Median signing latencies changed: ECDSA 36.334 µs, RSA 497.514 µs, ML-DSA-44 829.881 µs, and ML-DSA-65 1448.967 µs. These are separate measurements, not improved accuracy or independent author reproduction.",
+      "On December 10, AI reran the original benchmark on an Intel Xeon environment using OpenSSL 3.5.5. All 24,000 valid verifications and applicable negative checks again passed. Median signing latencies changed: ECDSA 36.334 µs, RSA 497.514 µs, ML-DSA-44 829.881 µs, and ML-DSA-65 1448.967 µs. These measurements document the two AI-executed runs, not Ronald's separate independent reproduction.",
     ],
     method:
       "Three rounds of 2,000 signs and 2,000 verifies per algorithm per round, using synthetic 256-byte messages. Median of round means includes context setup and teardown, excludes key generation. Verification repeats the last signature in each round. Separately, 54 deterministic liquidity scenarios vary withdrawals, asset discounts and borrowing.",
     limits:
-      "Algorithms differ in security levels. Local latency is not production payment throughput. Liquidity scenarios are synthetic, omit inflows and capital requirements, and are not probability estimates. No bank run or practical cryptographic compromise was demonstrated. AI executed the benchmark; independent author reproduction is pending.",
+      "Algorithms differ in security levels. Local latency is not production payment throughput. Liquidity scenarios are synthetic, omit inflows and capital requirements, and are not probability estimates. No bank run or practical cryptographic compromise was demonstrated. AI executed the documented benchmark runs; Ronald confirms separate independent reproduction.",
     sources: [
       {
         label: "NIST — approved post-quantum standards",
@@ -290,13 +290,21 @@ function downloadNote(note: Note) {
 
 function ResearchCard({ note }: { note: Note }) {
   return (
-    <article className="card project-card" id={note.id}>
+    <article className="card project-card research-card" id={note.id}>
       <p className="eyebrow">{note.category}</p>
       <h3 className="cardTitle">{note.title}</h3>
       <p className="cardText">{note.question}</p>
-      <p className="muted">
+      <p className="research-meta">
         {note.date} · {note.status}
       </p>
+      <div className="research-actions">
+        <a className="btn" href={`/research/${note.id}.html`}>
+          Read report
+        </a>
+        <a className="btn" href={`/research/${note.id}.pdf`} download>
+          PDF download
+        </a>
+      </div>
       <details className="case-study">
         <summary>Read findings and methodology</summary>
         <h4>Key findings</h4>
@@ -339,36 +347,38 @@ function ResearchCard({ note }: { note: Note }) {
           <>
             <h4>Quantitative exposure exhibit</h4>
             <p>Quarter ended October 25, 2026 · Source: Form 10-Q, Notes 7, 10 and 13.</p>
-            <table className="research-table">
-              <thead>
-                <tr>
-                  <th scope="col">Exposure metric</th>
-                  <th scope="col">Calculated result</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <th scope="row">Data-center revenue share</th>
-                  <td>92.9%</td>
-                </tr>
-                <tr>
-                  <th scope="row">Prior-year data-center revenue share</th>
-                  <td>89.8%</td>
-                </tr>
-                <tr>
-                  <th scope="row">Disclosed major direct customer revenue share</th>
-                  <td>36%</td>
-                </tr>
-                <tr>
-                  <th scope="row">Maximum gross guarantee exposure</th>
-                  <td>$118B</td>
-                </tr>
-                <tr>
-                  <th scope="row">SB Energy share of gross guarantees</th>
-                  <td>89.0%</td>
-                </tr>
-              </tbody>
-            </table>
+            <div className="table-scroll">
+              <table className="research-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Exposure metric</th>
+                    <th scope="col">Calculated result</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">Data-center revenue share</th>
+                    <td>92.9%</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Prior-year data-center revenue share</th>
+                    <td>89.8%</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Disclosed major direct customer revenue share</th>
+                    <td>36%</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Maximum gross guarantee exposure</th>
+                    <td>$118B</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">SB Energy share of gross guarantees</th>
+                    <td>89.0%</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
             <p>Guarantees are conditional and must not be interpreted as realized losses.</p>
             <div className="linksRow project-links">
               <a href="/research/nvidia-exposures.csv" download>
@@ -435,12 +445,6 @@ function ResearchCard({ note }: { note: Note }) {
         >
           Download research note (.txt)
         </button>
-        <a className="text-link research-print-link" href={`/research/${note.id}.html`}>
-          Read print-ready report →
-        </a>
-        <a className="text-link research-print-link" href={`/research/${note.id}.pdf`} download>
-          Download research report (PDF) →
-        </a>
       </details>
     </article>
   );
@@ -465,18 +469,18 @@ export function ResearchSection() {
           Forecast ledger
         </a>
       </div>
-      <h3>Featured evidence and research</h3>
-      <div className="grid">
+      <h3 className="section-subtitle">Featured evidence and research</h3>
+      <div className="grid research-grid">
         <ResearchCard note={notes[1]} />
         <ResearchCard note={notes[0]} />
       </div>
-      <h3>Research agenda and evidence reviews</h3>
-      <div className="grid">
+      <h3 className="section-subtitle">Research agenda and evidence reviews</h3>
+      <div className="grid research-grid">
         {notes.slice(2).map((note) => (
           <ResearchCard key={note.id} note={note} />
         ))}
       </div>
-      <details className="card case-study">
+      <details className="card case-study contribution">
         <summary>Research contribution, AI assistance and methodology</summary>
         <p className="cardText">{disclosure}</p>
       </details>

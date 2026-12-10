@@ -1,13 +1,13 @@
 :root {
-  --bg: #0b0f17;
-  --panel: #101827;
-  --panel2: #0e1624;
+  --bg: #101722;
+  --panel: #172131;
+  --panel2: #1b2636;
   --text: #e6edf6;
   --muted: #a7b3c6;
-  --border: rgba(255, 255, 255, 0.08);
-  --accent: #4f8cff;
-  --accent2: #72e6b1;
-  --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+  --border: #344154;
+  --accent: #89b5ff;
+  --accent2: #a0ddce;
+  --shadow: none;
 }
 
 * {
@@ -19,9 +19,7 @@ body {
 }
 body {
   margin: 0;
-  background:
-    radial-gradient(1000px 600px at 15% 10%, rgba(79, 140, 255, 0.2), transparent 55%),
-    radial-gradient(900px 700px at 80% 0%, rgba(114, 230, 177, 0.12), transparent 55%), var(--bg);
+  background: var(--bg);
   color: var(--text);
   font-family:
     ui-sans-serif,
@@ -48,7 +46,7 @@ a:hover {
   min-height: 100vh;
 }
 .container {
-  width: min(1100px, calc(100% - 32px));
+  width: min(1120px, calc(100% - 40px));
   margin: 0 auto;
 }
 
@@ -56,7 +54,7 @@ a:hover {
   position: sticky;
   top: 0;
   z-index: 10;
-  background: rgba(11, 15, 23, 0.6);
+  background: rgba(16, 23, 34, 0.96);
   backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--border);
 }
@@ -74,7 +72,7 @@ a:hover {
   border-radius: 12px;
   display: grid;
   place-items: center;
-  background: linear-gradient(135deg, rgba(79, 140, 255, 0.85), rgba(114, 230, 177, 0.65));
+  background: var(--accent2);
   font-weight: 800;
   color: #06101f;
 }
@@ -95,14 +93,14 @@ a:hover {
 
 .hero {
   display: grid;
-  grid-template-columns: 1.35fr 0.65fr;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr);
   gap: 24px;
-  padding: 48px 0 24px;
+  padding: 64px 0 40px;
 }
 
 .hero h1 {
   margin: 0;
-  font-size: 44px;
+  font-size: clamp(2.3rem, 5vw, 3.4rem);
   letter-spacing: -0.02em;
 }
 .subtitle {
@@ -140,7 +138,8 @@ a:hover {
   text-decoration: none;
 }
 .btn.primary {
-  background: linear-gradient(135deg, rgba(79, 140, 255, 0.95), rgba(79, 140, 255, 0.55));
+  background: var(--accent);
+  color: #101722;
   border-color: rgba(79, 140, 255, 0.45);
 }
 
@@ -152,7 +151,7 @@ a:hover {
 }
 
 .section {
-  padding: 26px 0;
+  padding: 36px 0;
 }
 .section h2 {
   margin: 0 0 10px;
@@ -173,14 +172,16 @@ a:hover {
 .grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 14px;
+  gap: 20px;
+  align-items: start;
 }
 
 .card {
-  background: linear-gradient(180deg, rgba(16, 24, 39, 0.95), rgba(14, 22, 36, 0.95));
+  background: var(--panel);
   border: 1px solid var(--border);
-  border-radius: 16px;
-  padding: 16px;
+  border-radius: 12px;
+  padding: 22px;
+  min-width: 0;
   box-shadow: var(--shadow);
 }
 
@@ -416,4 +417,175 @@ summary:focus-visible {
 .research-print-link {
   display: block;
   margin-top: 12px;
+}
+
+/* Research editorial layout */
+.hero > div,
+.grid > * {
+  min-width: 0;
+}
+.hero h1,
+.cardTitle {
+  line-height: 1.2;
+}
+.hero-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  font-size: 0.9rem;
+}
+.hero-links a,
+.project-links a {
+  color: var(--accent2);
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font: inherit;
+  font-size: 0.88rem;
+  font-weight: 600;
+  border-radius: 8px;
+  min-height: 42px;
+  cursor: pointer;
+}
+.btn.primary:hover {
+  background: #a5c7ff;
+  color: #101722;
+}
+.sectionHead {
+  max-width: 78ch;
+  margin-bottom: 20px;
+}
+.section h2 {
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  line-height: 1.2;
+}
+.section-subtitle {
+  margin: 30px 0 14px;
+  font-size: 1.05rem;
+  color: var(--muted);
+  font-weight: 600;
+}
+.research-card .cardTitle {
+  font-size: 1.25rem;
+}
+.research-card .eyebrow {
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+}
+.research-meta {
+  margin: 14px 0;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+.research-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 14px;
+}
+.research-actions a:first-child {
+  background: var(--panel2);
+  border-color: var(--accent);
+}
+.research-grid > .research-card:has(details[open]) {
+  grid-column: 1 / -1;
+}
+.case-study {
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+.case-study h4 {
+  margin-top: 24px;
+  color: var(--text);
+}
+.case-study ul {
+  margin: 8px 0 18px;
+  padding-left: 1.2rem;
+}
+.case-study li {
+  margin-bottom: 8px;
+  color: var(--muted);
+}
+.case-study table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+  font-variant-numeric: tabular-nums;
+}
+.case-study th,
+.case-study td {
+  border-bottom: 1px solid var(--border);
+  padding: 10px;
+  text-align: left;
+}
+.case-study thead {
+  background: var(--panel2);
+}
+.case-study caption {
+  text-align: left;
+  color: var(--muted);
+  padding-bottom: 10px;
+}
+.table-scroll {
+  overflow-x: auto;
+}
+.research-card .linksRow {
+  margin: 16px 0;
+  font-size: 0.88rem;
+}
+.research-card button {
+  margin-top: 12px;
+}
+.contribution {
+  margin-top: 24px;
+}
+.contribution[open] summary {
+  margin-bottom: 12px;
+}
+button:focus-visible {
+  outline: 3px solid var(--accent2);
+  outline-offset: 3px;
+}
+#contact {
+  border-top: 1px solid var(--border);
+}
+@media (max-width: 880px) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 40px 0 24px;
+  }
+}
+@media (max-width: 520px) {
+  .container {
+    width: calc(100% - 28px);
+  }
+  .nav {
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .navlinks {
+    flex-wrap: wrap;
+    gap: 10px 14px;
+  }
+  .section {
+    padding: 24px 0;
+  }
+  .card {
+    padding: 16px;
+  }
+  .ctaRow {
+    gap: 8px;
+  }
+  .research-card .cardTitle {
+    font-size: 1.1rem;
+  }
+  .case-study table {
+    font-size: 0.76rem;
+  }
+  .case-study th,
+  .case-study td {
+    padding: 7px 5px;
+  }
 }

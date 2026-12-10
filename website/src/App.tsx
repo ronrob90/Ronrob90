@@ -21,6 +21,7 @@ export default function App() {
           <nav className="navlinks" aria-label="Main navigation">
             <a href="#research">Research</a>
             <a href="#projects">Projects</a>
+            <a href="/research/resume.html">Résumé</a>
             <a href="#contact">Contact</a>
           </nav>
         </div>
@@ -43,18 +44,14 @@ export default function App() {
               <a className="btn" href="#projects">
                 View technical projects
               </a>
-              <a className="btn" href="/research/resume.html">
-                View résumé
-              </a>
               <a className="btn" href="/research/resume.pdf" download>
                 Download résumé (PDF)
               </a>
-              <a className="btn" href={PROFILE}>
-                GitHub
-              </a>
-              <a className="btn" href={LINKEDIN}>
-                LinkedIn
-              </a>
+            </div>
+            <div className="hero-links">
+              <a href="/research/resume.html">View résumé</a>
+              <a href={PROFILE}>GitHub</a>
+              <a href={LINKEDIN}>LinkedIn</a>
             </div>
           </div>
           <div className="card hero-feature">
@@ -65,7 +62,7 @@ export default function App() {
               operational implications of cryptographic migration.
             </p>
             <a className="text-link" href="#post-quantum">
-              Read the evidence and limitations →
+              Explore the benchmark →
             </a>
           </div>
         </section>

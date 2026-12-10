@@ -49,8 +49,6 @@ a:hover {
   text-decoration: underline;
 }
 
-/* Remove all default background-color forcing */
-body,
 html {
-  background: transparent;
+  background: #101722;
 }
