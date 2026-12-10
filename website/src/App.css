@@ -376,3 +376,44 @@ summary:focus-visible {
     transition: none;
   }
 }
+
+.research-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 14px 0;
+}
+.research-table th,
+.research-table td {
+  text-align: left;
+  padding: 8px;
+  border-bottom: 1px solid var(--border);
+}
+.research-table td {
+  font-variant-numeric: tabular-nums;
+}
+.research-bars {
+  display: grid;
+  gap: 12px;
+  margin: 12px 0;
+}
+.research-bar-label {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.9rem;
+  font-variant-numeric: tabular-nums;
+}
+.research-bar-track {
+  height: 10px;
+  border-radius: 6px;
+  background: var(--bg);
+  overflow: hidden;
+}
+.research-bar-track > div {
+  height: 100%;
+  background: var(--accent2);
+}
+.research-print-link {
+  display: block;
+  margin-top: 12px;
+}

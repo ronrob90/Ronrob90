@@ -43,6 +43,9 @@ export default function App() {
               <a className="btn" href="#projects">
                 View technical projects
               </a>
+              <a className="btn" href="/research/resume.html">
+                View résumé
+              </a>
               <a className="btn" href={PROFILE}>
                 GitHub
               </a>
