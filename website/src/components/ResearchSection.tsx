@@ -14,14 +14,14 @@ type Note = {
 };
 
 const disclosure =
-  "Author-directed research questions and critical discussion informed these notes. Generative AI assisted source discovery, synthesis, analysis, scenario design and drafting, and wrote and ran the preliminary cryptography experiment. Independent author reproduction and verification remain pending. These are independent research samples, not peer-reviewed studies or investment advice.";
+  "Ronald Roberts directed the research questions, challenged assumptions and identified alternative explanations. Generative AI assisted source discovery, synthesis, scenario design and drafting, and wrote and ran the preliminary cryptography experiment. Independent author reproduction and verification remain pending. These independent research samples are not peer-reviewed or investment advice.";
 
 const notes: Note[] = [
   {
     id: "too-strategic-to-fail",
     category: "Corporate governance / systemic risk",
     title: "Too Strategic to Fail",
-    status: "Preliminary case study",
+    status: "Filing analysis / preliminary case study",
     date: "December 10, 2026",
     question:
       "Can the strategic importance of AI infrastructure create incentives to preserve operational continuity at the expense of corporate accountability?",
@@ -30,11 +30,13 @@ const notes: Note[] = [
       "The December 3 Senate Banking Committee hearing examined export controls. On December 8, DOJ announced charges alleging diversion of NVIDIA-powered servers to China. Neither NVIDIA nor its CEO was charged in that announcement; the allegations are not findings of guilt.",
       "The November Federal Reserve financial stability report and Governor Barr's speech identify advanced-computing debt and circular financing as potential transmission channels. Corporate distress could affect customers, investment, collateral and lenders.",
       "Unlike globally systemic banks, semiconductor suppliers do not have an equivalent bank-specific capital and resolution framework. Strategic dependence is a hypothesis, not a formal designation or guarantee of support.",
+      "The October 25 quarterly filing reports $118 billion in maximum gross guarantee exposure, with $105 billion attributable to SB Energy credit support. These are contingent maximums, not expected losses or current funded debt.",
+      "Data-center sales represented 92.9% of quarterly revenue versus 89.8% a year earlier. Three disclosed direct customers represented 36% of quarterly revenue; two customers represented 35% of receivables. This identifies exposure concentrations, not a validated systemic-importance ranking.",
     ],
     method:
-      "Proposed tests: measure size, customer and supplier concentration, substitutability and financial interconnectedness; estimate benchmark-adjusted event returns; compare enforcement timelines for similar violations; map documented financing links without double-counting obligations.",
+      "Completed first-pass filing analysis: divide data-center revenue by total revenue, sum disclosed major customer shares and divide SB Energy guarantees by total maximum gross guarantees. Inputs come from Notes 7, 10 and 13 of the quarterly filing. Future tests: benchmark-adjusted event returns, comparable enforcement timelines and a broader financing network.",
     limits:
-      "The available evidence does not establish regulatory capture, government complicity, knowing wrongdoing by NVIDIA or a causal relationship between corporate governance and wider credit stress. Tests have not yet been completed.",
+      "The available evidence does not establish regulatory capture, government complicity, knowing wrongdoing by NVIDIA or a causal relationship between corporate governance and wider credit stress. Comparative and causal tests have not yet been completed.",
     sources: [
       {
         label: "SEC — NVIDIA quarterly report, December 9",
@@ -332,6 +334,78 @@ function ResearchCard({ note }: { note: Note }) {
             </div>
           </>
         )}
+        {note.id === "too-strategic-to-fail" && (
+          <>
+            <h4>Quantitative exposure exhibit</h4>
+            <p>Quarter ended October 25, 2026 · Source: Form 10-Q, Notes 7, 10 and 13.</p>
+            <table className="research-table">
+              <thead>
+                <tr>
+                  <th scope="col">Exposure metric</th>
+                  <th scope="col">Calculated result</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">Data-center revenue share</th>
+                  <td>92.9%</td>
+                </tr>
+                <tr>
+                  <th scope="row">Prior-year data-center revenue share</th>
+                  <td>89.8%</td>
+                </tr>
+                <tr>
+                  <th scope="row">Disclosed major direct customer revenue share</th>
+                  <td>36%</td>
+                </tr>
+                <tr>
+                  <th scope="row">Maximum gross guarantee exposure</th>
+                  <td>$118B</td>
+                </tr>
+                <tr>
+                  <th scope="row">SB Energy share of gross guarantees</th>
+                  <td>89.0%</td>
+                </tr>
+              </tbody>
+            </table>
+            <p>Guarantees are conditional and must not be interpreted as realized losses.</p>
+            <div className="linksRow project-links">
+              <a href="/research/nvidia-exposures.csv" download>
+                Download filing inputs (.csv)
+              </a>
+              <a href="/research/reproduce.mjs" download>
+                Reproduce calculations (Node.js)
+              </a>
+            </div>
+          </>
+        )}
+        {note.id === "post-quantum" && (
+          <>
+            <h4>Signing latency comparison</h4>
+            <div className="research-bars" aria-label="Signing latency in microseconds">
+              {measurements.map((row) => (
+                <div key={row[0]}>
+                  <div className="research-bar-label">
+                    <span>{row[0]}</span>
+                    <span>{row[1]} µs</span>
+                  </div>
+                  <div className="research-bar-track" aria-hidden="true">
+                    <div style={{ width: `${(Number(row[1]) / 964.619) * 100}%` }} />
+                  </div>
+                </div>
+              ))}
+            </div>
+            <p>Local measurements at differing security levels; not payment-system throughput.</p>
+            <div className="linksRow project-links">
+              <a href="/research/benchmark-summary.csv" download>
+                Download original benchmark summary (.csv)
+              </a>
+              <a href="/research/reproduce.mjs" download>
+                Reproduce illustrative liquidity calculations
+              </a>
+            </div>
+          </>
+        )}
         <h4>Research method</h4>
         <p>{note.method}</p>
         <h4>Limitations</h4>
@@ -354,6 +428,9 @@ function ResearchCard({ note }: { note: Note }) {
         >
           Download research note (.txt)
         </button>
+        <a className="text-link research-print-link" href={`/research/${note.id}.html`}>
+          Read print-ready report / save as PDF →
+        </a>
       </details>
     </article>
   );
@@ -370,18 +447,21 @@ export function ResearchSection() {
           Each note distinguishes observed evidence, experimental results and proposed tests.
         </p>
       </div>
-      <div className="card" style={{ marginBottom: 14 }}>
-        <h3 className="cardTitle">Research contribution &amp; methodology</h3>
-        <p className="cardText">{disclosure}</p>
-      </div>
-      <div style={{ marginBottom: 14 }}>
+      <h3>Featured evidence and research</h3>
+      <div className="grid">
+        <ResearchCard note={notes[1]} />
         <ResearchCard note={notes[0]} />
       </div>
+      <h3>Research agenda and evidence reviews</h3>
       <div className="grid">
-        {notes.slice(1).map((note) => (
+        {notes.slice(2).map((note) => (
           <ResearchCard key={note.id} note={note} />
         ))}
       </div>
+      <details className="card case-study">
+        <summary>Research contribution, AI assistance and methodology</summary>
+        <p className="cardText">{disclosure}</p>
+      </details>
       <section className="section" id="research-updates" aria-labelledby="updates-heading">
         <h2 id="updates-heading">Market Intelligence &amp; Research Updates</h2>
         <div className="grid">
