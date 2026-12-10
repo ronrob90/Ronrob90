@@ -349,34 +349,34 @@ function ResearchCard({ note }: { note: Note }) {
             <p>Quarter ended October 25, 2026 · Source: Form 10-Q, Notes 7, 10 and 13.</p>
             <div className="table-scroll">
               <table className="research-table">
-              <thead>
-                <tr>
-                  <th scope="col">Exposure metric</th>
-                  <th scope="col">Calculated result</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <th scope="row">Data-center revenue share</th>
-                  <td>92.9%</td>
-                </tr>
-                <tr>
-                  <th scope="row">Prior-year data-center revenue share</th>
-                  <td>89.8%</td>
-                </tr>
-                <tr>
-                  <th scope="row">Disclosed major direct customer revenue share</th>
-                  <td>36%</td>
-                </tr>
-                <tr>
-                  <th scope="row">Maximum gross guarantee exposure</th>
-                  <td>$118B</td>
-                </tr>
-                <tr>
-                  <th scope="row">SB Energy share of gross guarantees</th>
-                  <td>89.0%</td>
-                </tr>
-              </tbody>
+                <thead>
+                  <tr>
+                    <th scope="col">Exposure metric</th>
+                    <th scope="col">Calculated result</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">Data-center revenue share</th>
+                    <td>92.9%</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Prior-year data-center revenue share</th>
+                    <td>89.8%</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Disclosed major direct customer revenue share</th>
+                    <td>36%</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Maximum gross guarantee exposure</th>
+                    <td>$118B</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">SB Energy share of gross guarantees</th>
+                    <td>89.0%</td>
+                  </tr>
+                </tbody>
               </table>
             </div>
             <p>Guarantees are conditional and must not be interpreted as realized losses.</p>
