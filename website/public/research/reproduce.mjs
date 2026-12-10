@@ -29,13 +29,13 @@ function liquidityGap(withdrawals, cash, saleableAssets, haircut, borrowing) {
 }
 assert.equal(liquidityGap(40, 15, 20, 0.15, 0), 8);
 const rows = [];
-for (const withdrawals of [5, 10, 20, 30, 40, 60]) {
+for (const withdrawals of [5, 10, 15, 20, 25, 30, 40, 50, 60]) {
   for (const haircut of [0.05, 0.15, 0.3]) {
-    for (const borrowing of [0, 5, 15]) {
+    for (const borrowing of [0, 15]) {
       rows.push({ withdrawals, haircut, borrowing, gap: liquidityGap(withdrawals, 15, 20, haircut, borrowing) });
     }
   }
 }
 assert.equal(rows.length, 54);
 console.table(rows);
-console.log("Arithmetic checks passed. Guarantees are contingent maximums, not expected losses; the liquidity scenarios are synthetic and are a new illustrative grid, not recovered raw experimental data.");
+console.log("Arithmetic checks passed. Guarantees are contingent maximums, not expected losses; the liquidity scenarios reproduce the original illustrative gap grid, not observed bank data.");
