@@ -434,7 +434,9 @@ export function ResearchSection() {
               Component-level signing and verification measurements are available above, with
               explicit methodological limitations.
             </p>
-            <a className="text-link" href="#post-quantum">Read benchmark findings →</a>
+            <a className="text-link" href="#post-quantum">
+              Read benchmark findings →
+            </a>
           </article>
         </div>
       </section>
