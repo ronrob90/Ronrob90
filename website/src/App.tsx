@@ -34,7 +34,8 @@ export default function App() {
             <p className="lead">
               I build practical applications and tools for working with data. Explore my projects,
               try the demos, and see how I approach API integration, data validation, and clear
-              workflows. My independent research explores financial stability and emerging technology.
+              workflows. My independent research explores financial stability and emerging
+              technology.
             </p>
             <div className="ctaRow">
               <a className="btn primary" href="#projects">
