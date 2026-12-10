@@ -436,7 +436,10 @@ function ResearchCard({ note }: { note: Note }) {
           Download research note (.txt)
         </button>
         <a className="text-link research-print-link" href={`/research/${note.id}.html`}>
-          Read print-ready report / save as PDF →
+          Read print-ready report →
+        </a>
+        <a className="text-link research-print-link" href={`/research/${note.id}.pdf`} download>
+          Download research report (PDF) →
         </a>
       </details>
     </article>

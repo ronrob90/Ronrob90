@@ -32,8 +32,8 @@ export default function App() {
             <h1>Ronald Roberts</h1>
             <p className="subtitle">Independent financial risk researcher | Software developer</p>
             <p className="lead">
-              I explore financial stability, macroeconomics, emerging technology and model risk.
-              My work combines research questions, evidence review, scenario analysis and software
+              I explore financial stability, macroeconomics, emerging technology and model risk. My
+              work combines research questions, evidence review, scenario analysis and software
               development, with a focus on data integrity and transparent assumptions.
             </p>
             <div className="ctaRow">
@@ -45,6 +45,9 @@ export default function App() {
               </a>
               <a className="btn" href="/research/resume.html">
                 View résumé
+              </a>
+              <a className="btn" href="/research/resume.pdf" download>
+                Download résumé (PDF)
               </a>
               <a className="btn" href={PROFILE}>
                 GitHub
