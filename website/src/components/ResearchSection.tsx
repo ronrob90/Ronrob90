@@ -1,0 +1,384 @@
+type Source = { label: string; url: string };
+
+type Note = {
+  id: string;
+  category: string;
+  title: string;
+  status: string;
+  date: string;
+  question: string;
+  findings: string[];
+  method: string;
+  limits: string;
+  sources: Source[];
+};
+
+const disclosure =
+  "Author-directed research questions and critical discussion informed these notes. Generative AI assisted source discovery, synthesis, analysis, scenario design and drafting, and wrote and ran the preliminary cryptography experiment. Independent author reproduction and verification remain pending. These are independent research samples, not peer-reviewed studies or investment advice.";
+
+const notes: Note[] = [
+  {
+    id: "too-strategic-to-fail",
+    category: "Corporate governance / systemic risk",
+    title: "Too Strategic to Fail",
+    status: "Preliminary case study",
+    date: "December 10, 2026",
+    question:
+      "Can the strategic importance of AI infrastructure create incentives to preserve operational continuity at the expense of corporate accountability?",
+    findings: [
+      "NVIDIA filed its delayed quarterly report on December 9. It identified material weaknesses in financial reporting and disclosure controls, including escalation and conflict-of-interest processes. The company said those weaknesses had not caused a misstatement of its reported financial statements.",
+      "The December 3 Senate Banking Committee hearing examined export controls. On December 8, DOJ announced charges alleging diversion of NVIDIA-powered servers to China. Neither NVIDIA nor its CEO was charged in that announcement; the allegations are not findings of guilt.",
+      "The November Federal Reserve financial stability report and Governor Barr's speech identify advanced-computing debt and circular financing as potential transmission channels. Corporate distress could affect customers, investment, collateral and lenders.",
+      "Unlike globally systemic banks, semiconductor suppliers do not have an equivalent bank-specific capital and resolution framework. Strategic dependence is a hypothesis, not a formal designation or guarantee of support.",
+    ],
+    method:
+      "Proposed tests: measure size, customer and supplier concentration, substitutability and financial interconnectedness; estimate benchmark-adjusted event returns; compare enforcement timelines for similar violations; map documented financing links without double-counting obligations.",
+    limits:
+      "The available evidence does not establish regulatory capture, government complicity, knowing wrongdoing by NVIDIA or a causal relationship between corporate governance and wider credit stress. Tests have not yet been completed.",
+    sources: [
+      {
+        label: "SEC — NVIDIA quarterly report, December 9",
+        url: "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/nvda-20261025.htm",
+      },
+      {
+        label: "Senate Banking — December 3 oversight hearing",
+        url: "https://www.banking.senate.gov/hearings/hearings-protecting-americas-ai-advantage-oversight-of-us-export-controls/",
+      },
+      {
+        label: "DOJ — December 8 superseding indictment announcement",
+        url: "https://www.justice.gov/opa/pr/three-defendants-charged-superseding-indictment-conspiring-divert-us-technology-china",
+      },
+      {
+        label: "Federal Reserve — November financial stability report",
+        url: "https://www.federalreserve.gov/publications/2026-november-financial-stability-report-near-term-risks-to-the-financial-system.htm",
+      },
+    ],
+  },
+  {
+    id: "post-quantum",
+    category: "Cybersecurity / financial stability",
+    title: "Post-Quantum Cryptography and Financial Stability",
+    status: "Preliminary experiment completed",
+    date: "December 3, 2026",
+    question:
+      "Could accelerated cryptographic migration introduce operational friction, and could security anxiety create liquidity pressure without a confirmed breach?",
+    findings: [
+      "A local OpenSSL 3.5.5 component benchmark executed 24,000 signing and 24,000 verification operations across four algorithms. All valid verifications passed.",
+      "ML-DSA-65 median round-mean signing latency was about 43.6 times ECDSA P-256 in this environment. Its mean signature size was 3,309 bytes versus about 71 bytes for ECDSA.",
+      "Altered messages and incorrect keys were rejected in all 12 tests each; six legacy ECDSA-to-ML-DSA incompatibility tests rejected the signature as expected.",
+      "In a separate synthetic bank stress model, a $100 billion deposit base, $15 billion cash buffer and $20 billion saleable assets discounted by 15% leave an $8 billion funding gap after 40% withdrawals and no emergency borrowing.",
+      "Published central-bank research supports the plausibility of payment disruption and liquidity spillovers, while also documenting successful containment.",
+    ],
+    method:
+      "Three rounds of 2,000 signs and 2,000 verifies per algorithm per round, using synthetic 256-byte messages. Median of round means includes context setup and teardown, excludes key generation. Verification repeats the last signature in each round. Separately, 54 deterministic liquidity scenarios vary withdrawals, asset discounts and borrowing.",
+    limits:
+      "Algorithms differ in security levels. Local latency is not production payment throughput. Liquidity scenarios are synthetic, omit inflows and capital requirements, and are not probability estimates. No bank run or practical cryptographic compromise was demonstrated. AI executed the benchmark; independent author reproduction is pending.",
+    sources: [
+      {
+        label: "NIST — approved post-quantum standards",
+        url: "https://csrc.nist.gov/News/2024/postquantum-cryptography-fips-approved/",
+      },
+      {
+        label: "BIS — Project Leap Phase 2",
+        url: "https://www.bis.org/publications/project-leap-phase-2-quantum-proofing-payment-systems",
+      },
+      {
+        label: "Federal Reserve — cyberattacks and financial stability",
+        url: "https://www.federalreserve.gov/econres/feds/cyberattacks-and-financial-stability-evidence-from-a-natural-experiment.htm",
+      },
+      {
+        label: "IMF — cyber threats and financial stability",
+        url: "https://www.imf.org/en/blogs/articles/2024/04/09/rising-cyber-threats-pose-serious-concerns-for-financial-stability",
+      },
+    ],
+  },
+  {
+    id: "ai-infrastructure-debt",
+    category: "Corporate credit",
+    title: "The Hidden Risks of the AI Infrastructure Debt Cycle",
+    status: "Evidence review / scenario analysis",
+    date: "December 3, 2026",
+    question:
+      "Could rising data-center debt and tighter refinancing conditions spread stress to banks, technology suppliers and employment?",
+    findings: [
+      "Governor Barr's November 16 speech identifies rapid debt growth, interconnected financing and complex obligations as possible financial stability risks.",
+      "Discounted loan sales can reflect capital allocation or liquidity rather than borrower distress. Realized losses and covenant performance would provide stronger evidence.",
+      "Illustrative debt-service coverage declines from 1.50x at $120 million cash flow and $80 million debt service to 0.75x at $75 million cash flow and $100 million debt service.",
+    ],
+    method:
+      "Proposed project-level panel of maturities, collateral, lenders, tenant quality and financing spreads; match comparable projects and distinguish debt from undrawn commitments and guarantees.",
+    limits:
+      "The coverage example is synthetic. Loan-level data and independent evidence of system-wide contagion are incomplete; a credit crisis is not established.",
+    sources: [
+      {
+        label: "Federal Reserve — Governor Barr, November 16",
+        url: "https://www.federalreserve.gov/newsevents/speech/barr20261116a.htm",
+      },
+      {
+        label: "Federal Reserve — October FOMC minutes",
+        url: "https://www.federalreserve.gov/monetarypolicy/fomcminutes20261028.htm",
+      },
+    ],
+  },
+  {
+    id: "labor-market",
+    category: "Macroeconomics",
+    title: "Is the US Labor Market Weaker Than Headline Data Suggests?",
+    status: "Evidence review / proposed study",
+    date: "Updated December 10, 2026",
+    question:
+      "Can headline unemployment and preliminary payroll estimates mask a slowing labor market?",
+    findings: [
+      "BLS reported November payrolls changed by minus 6,000; September and October were revised down by a combined 78,000.",
+      "Unemployment was 4.0%, participation 61.8%, and the employment-population ratio 59.3%. Payroll and household surveys measure different concepts.",
+      "Counterevidence: involuntary part-time employment fell by 384,000 and discouraged workers declined by 120,000 in November. One month of weak payrolls is not sufficient evidence of recession.",
+    ],
+    method:
+      "Use point-in-time payroll vintages, claims, hours, temporary employment and participation to test whether revision patterns improve out-of-sample recession forecasts.",
+    limits:
+      "The historical revision study has not been performed. Aggregate participation changes do not identify individual worker transitions or prove deliberate data manipulation.",
+    sources: [
+      {
+        label: "BLS — November employment situation, December 4",
+        url: "https://www.bls.gov/news.release/archives/empsit_12042026.htm",
+      },
+      { label: "ALFRED — real-time economic data", url: "https://alfred.stlouisfed.org/" },
+      { label: "BLS — Current Employment Statistics", url: "https://www.bls.gov/ces/" },
+    ],
+  },
+  {
+    id: "bitcoin-capitulation",
+    category: "Digital asset research",
+    title: "Bitcoin Capitulation: Temporary Bottom or Structural Decline?",
+    status: "Evidence review / proposed event study",
+    date: "December 3, 2026",
+    question:
+      "Does extreme forced selling reliably mark a durable bottom when demand and security risks remain unresolved?",
+    findings: [
+      "December 3 reporting documented a sharp Bitcoin decline and more than $2 billion in crypto liquidations amid cryptographic-security concerns.",
+      "Forced liquidations may exhaust short-term selling without resolving macroeconomic, demand or security vulnerabilities. An oversold reading alone does not prove a reversal.",
+      "A durable bottom is an empirical question: one proposed definition is no lower daily close over the next 30 days.",
+    ],
+    method:
+      "Pre-register liquidation events relative to trailing 90-day distributions, normalize by open interest, and measure 1-, 7-, 30- and 90-day forward returns and drawdowns against matched control days.",
+    limits:
+      "The event study is not completed. Liquidation coverage differs by venue; contemporaneous news does not establish causation. No trading edge is claimed.",
+    sources: [
+      {
+        label: "The Block — December 3 liquidation reporting",
+        url: "https://www.theblock.co/news/markets/2026-12-03-bitcoin-plunges-15-amid-renewed-cryptography-warnings-as-liquidations-top-2-billion-449627",
+      },
+      { label: "Farside Investors — Bitcoin ETF flows", url: "https://farside.co.uk/btc/" },
+      { label: "FRED — Coinbase Bitcoin price series", url: "https://fred.stlouisfed.org/series/CBBTCUSD" },
+    ],
+  },
+  {
+    id: "macro-outlook",
+    category: "Cross-asset research",
+    title: "2027 US Economic Outlook and Cross-Asset Forecast",
+    status: "Conditional outlook",
+    date: "Updated December 10, 2026",
+    question:
+      "How might credit stress, slower hiring and persistent inflation interact with technology equities and digital assets?",
+    findings: [
+      "On December 9, the Federal Reserve raised its target range by 25 basis points to 4.00–4.25%. Higher financing costs could challenge leveraged borrowers.",
+      "Monitoring high-yield spreads by rating, loan standards, GDP, payroll revisions and household delinquencies can help distinguish localized stress from broader deterioration.",
+      "The countercase is resilient growth, improving inflation, stable employment and normalization in credit spreads. Weakness in a single market is not sufficient to establish recession.",
+    ],
+    method:
+      "Maintain dated data vintages, a forecast ledger and base, adverse and recovery scenarios. Test each signal against later outcomes rather than revising historical forecasts.",
+    limits:
+      "Scenarios are discretionary and not calibrated probabilities. This note does not claim predictive accuracy or recommend a trade.",
+    sources: [
+      {
+        label: "Federal Reserve — December 9 FOMC statement",
+        url: "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm",
+      },
+      {
+        label: "FRED — CCC and lower credit spreads",
+        url: "https://fred.stlouisfed.org/series/BAMLH0A3HYC",
+      },
+      { label: "FRED — broad high-yield spread", url: "https://fred.stlouisfed.org/series/BAMLH0A0HYM2" },
+      { label: "Atlanta Fed — GDPNow vintages", url: "https://www.atlantafed.org/research-and-data/data/gdpnow/current-and-past-gdpnow-commentaries" },
+    ],
+  },
+  {
+    id: "forecast-validation",
+    category: "Model risk / financial technology",
+    title: "Evaluating AI-Generated Financial Forecasts for Bias and Accuracy",
+    status: "Proposed validation protocol",
+    date: "December 3, 2026",
+    question:
+      "Does a forecasting model independently predict outcomes, or simply reproduce market-implied probabilities?",
+    findings: [
+      "The read-only Kalshi BRTI monitor illustrates the importance of contract identity, freshness checks and settlement-specific arithmetic.",
+      "For exactly 60 equally weighted samples and threshold K, after n observed samples with sum S, the remaining average required to reach K is (60K − S) / (60 − n). Contract rules and official outcomes control.",
+      "In a two-observation synthetic example, Brier loss was 0.26 for a market benchmark and 0.34 for the model. Higher confidence alone does not demonstrate skill.",
+    ],
+    method:
+      "Compare quote-free, quote-aware and market-implied baselines on chronological holdouts. Preserve revisions and abstentions; assess calibration, Brier score, log loss and block-bootstrap uncertainty.",
+    limits:
+      "No out-of-sample backtest or profitability result is claimed. The worked example is synthetic. Regulatory guidance is conceptual context rather than a compliance claim.",
+    sources: [
+      {
+        label: "Kalshi — crypto market settlement definitions",
+        url: "https://help.kalshi.com/en/articles/13823838-crypto-markets",
+      },
+      {
+        label: "Federal Reserve — SR 26-2 model risk guidance",
+        url: "https://www.federalreserve.gov/supervisionreg/srletters/SR2602.htm",
+      },
+      {
+        label: "Kalshi BRTI monitor source",
+        url: "https://github.com/ronrob90/Ronrob90/tree/main/projects/kalshi-brti-monitor",
+      },
+    ],
+  },
+];
+
+const measurements = [
+  ["ECDSA P-256", "22.119", "63.337", "70.986"],
+  ["RSA-2048", "259.021", "18.794", "256"],
+  ["ML-DSA-44", "607.451", "118.076", "2420"],
+  ["ML-DSA-65", "964.619", "179.920", "3309"],
+];
+
+function downloadNote(note: Note) {
+  const body = [
+    note.title,
+    "Ronald Roberts | " + note.date + " | " + note.status,
+    "",
+    "Research question: " + note.question,
+    "",
+    "Findings",
+    ...note.findings.map((finding) => "- " + finding),
+    "",
+    ...(note.id === "post-quantum"
+      ? ["Benchmark: algorithm / sign us / verify us / signature bytes", ...measurements.map((row) => row.join(" / ")), ""]
+      : []),
+    "Method: " + note.method,
+    "Limitations: " + note.limits,
+    "",
+    disclosure,
+    "",
+    "Sources",
+    ...note.sources.map((source) => source.label + ": " + source.url),
+  ].join("\n");
+  const href = URL.createObjectURL(new Blob([body], { type: "text/plain;charset=utf-8" }));
+  const link = document.createElement("a");
+  link.href = href;
+  link.download = note.id + ".txt";
+  link.click();
+  window.setTimeout(() => URL.revokeObjectURL(href), 1000);
+}
+
+function ResearchCard({ note }: { note: Note }) {
+  return (
+    <article className="card project-card" id={note.id}>
+      <p className="eyebrow">{note.category}</p>
+      <h3 className="cardTitle">{note.title}</h3>
+      <p className="cardText">{note.question}</p>
+      <p className="muted">{note.date} · {note.status}</p>
+      <details className="case-study">
+        <summary>Read findings and methodology</summary>
+        <h4>Key findings</h4>
+        <ul>
+          {note.findings.map((finding) => <li key={finding}>{finding}</li>)}
+        </ul>
+        {note.id === "post-quantum" && (
+          <>
+            <h4>Measured signature benchmark</h4>
+            <div style={{ overflowX: "auto" }}>
+              <table>
+                <caption>Median round-mean latencies in microseconds; mean signature size in bytes.</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Algorithm</th>
+                    <th scope="col">Sign (µs)</th>
+                    <th scope="col">Verify (µs)</th>
+                    <th scope="col">Bytes</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {measurements.map((row) => (
+                    <tr key={row[0]}>
+                      <th scope="row">{row[0]}</th>
+                      {row.slice(1).map((value, index) => <td key={index}>{value}</td>)}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </>
+        )}
+        <h4>Research method</h4>
+        <p>{note.method}</p>
+        <h4>Limitations</h4>
+        <p>{note.limits}</p>
+        <h4>Sources</h4>
+        <ul>
+          {note.sources.map((source) => (
+            <li key={source.url}><a className="text-link" href={source.url}>{source.label} ↗</a></li>
+          ))}
+        </ul>
+        <button type="button" className="btn" style={{ color: "inherit", cursor: "pointer" }} onClick={() => downloadNote(note)}>
+          Download research note (.txt)
+        </button>
+      </details>
+    </article>
+  );
+}
+
+export function ResearchSection() {
+  return (
+    <section id="research" className="section" aria-labelledby="research-heading">
+      <div className="sectionHead">
+        <p className="eyebrow">Independent research</p>
+        <h2 id="research-heading">Research &amp; Financial Intelligence</h2>
+        <p className="muted">
+          Exploring macroeconomic trends, financial stability, emerging technology and model risk.
+          Each note distinguishes observed evidence, experimental results and proposed tests.
+        </p>
+      </div>
+      <div className="card" style={{ marginBottom: 14 }}>
+        <h3 className="cardTitle">Research contribution &amp; methodology</h3>
+        <p className="cardText">{disclosure}</p>
+      </div>
+      <div style={{ marginBottom: 14 }}>
+        <ResearchCard note={notes[0]} />
+      </div>
+      <div className="grid">
+        {notes.slice(1).map((note) => <ResearchCard key={note.id} note={note} />)}
+      </div>
+      <section className="section" id="research-updates" aria-labelledby="updates-heading">
+        <h2 id="updates-heading">Market Intelligence &amp; Research Updates</h2>
+        <div className="grid">
+          <article className="card">
+            <p className="eyebrow">December 9, 2026 · Monetary policy</p>
+            <h3 className="cardTitle">Fed raises policy rate by 25 basis points</h3>
+            <p className="cardText">The new range is 4.00–4.25%. This warrants monitoring refinancing risk and labor demand, not assuming a recession.</p>
+            <a className="text-link" href="https://www.federalreserve.gov/monetarypolicy/fomcpresconf20261209.htm">FOMC materials ↗</a>
+          </article>
+          <article className="card">
+            <p className="eyebrow">December 9, 2026 · Governance</p>
+            <h3 className="cardTitle">NVIDIA files delayed quarterly report</h3>
+            <p className="cardText">Material weaknesses remain disclosed. Management reports no resulting financial statement misstatement. The filing provides a new basis for monitoring remediation.</p>
+            <a className="text-link" href="https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/nvda-20261025.htm">SEC filing ↗</a>
+          </article>
+          <article className="card">
+            <p className="eyebrow">December 4, 2026 · Employment</p>
+            <h3 className="cardTitle">Payroll revisions warrant scrutiny</h3>
+            <p className="cardText">November payrolls were essentially unchanged and prior estimates were revised lower. Improvement in several household indicators provides important counterevidence.</p>
+            <a className="text-link" href="https://www.bls.gov/news.release/archives/empsit_12042026.htm">BLS release ↗</a>
+          </article>
+          <article className="card">
+            <p className="eyebrow">December 3, 2026 · Experiment</p>
+            <h3 className="cardTitle">Post-quantum benchmark</h3>
+            <p className="cardText">Component-level signing and verification measurements are available above, with explicit methodological limitations.</p>
+            <a className="text-link" href="#post-quantum">Read benchmark findings →</a>
+          </article>
+        </div>
+      </section>
+    </section>
+  );
+}
