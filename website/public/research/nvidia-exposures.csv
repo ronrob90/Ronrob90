@@ -1,0 +1,15 @@
+period,measure,value,unit,source_location
+2026-10-25,quarterly_total_revenue,115844,USD millions,Note 13
+2026-10-25,quarterly_data_center_revenue,107610,USD millions,Note 13
+2025-10-26,quarterly_total_revenue,57006,USD millions,Note 13
+2025-10-26,quarterly_data_center_revenue,51215,USD millions,Note 13
+2026-10-25,largest_disclosed_direct_customer_revenue_share,14,percent,Note 13
+2026-10-25,second_disclosed_direct_customer_revenue_share,11,percent,Note 13
+2026-10-25,third_disclosed_direct_customer_revenue_share,11,percent,Note 13
+2026-10-25,largest_direct_customer_receivables_share,18,percent,Note 7
+2026-10-25,second_direct_customer_receivables_share,17,percent,Note 7
+2026-10-25,maximum_gross_neocloud_guarantees,3.5,USD billions,Note 10
+2026-10-25,maximum_gross_SB_Energy_guarantees,105,USD billions,Note 10
+2026-10-25,maximum_gross_power_and_systems_guarantees,9.5,USD billions,Note 10
+2026-10-25,maximum_gross_total_guarantees,118,USD billions,Note 10
+2026-10-25,conditional_neocloud_cloud_service_commitments,32,USD billions,Note 10
