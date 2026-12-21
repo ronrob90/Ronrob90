@@ -105,19 +105,22 @@ const notes: Note[] = [
     id: "ai-infrastructure-debt",
     category: "Corporate credit",
     title: "The Hidden Risks of the AI Infrastructure Debt Cycle",
-    status: "Evidence review / scenario analysis",
-    date: "December 3, 2026",
+    status: "Filing evidence / scenario analysis",
+    date: "Updated December 21, 2026",
     question:
       "Could rising data-center debt and tighter refinancing conditions spread stress to banks, technology suppliers and employment?",
     findings: [
       "Governor Barr's November 16 speech identifies rapid debt growth, interconnected financing and complex obligations as possible financial stability risks.",
       "Discounted loan sales can reflect capital allocation or liquidity rather than borrower distress. Realized losses and covenant performance would provide stronger evidence.",
       "Illustrative debt-service coverage declines from 1.50x at $120 million cash flow and $80 million debt service to 0.75x at $75 million cash flow and $100 million debt service.",
+      "Oracle case study (FY2027 Q2): Revenue rose 38% year over year to $22.1 billion and operating cash flow was positive $6.4 billion, but accelerated capital spending left quarterly free cash flow at negative $24.4 billion.",
+      "Oracle signed $42 billion in new cloud infrastructure contracts, yet backlog fell $26 billion quarter over quarter to $638 billion. Management cited revenue recognition and contract removals following a new U.S. remote-access rule, and said replacement contracts made up the removed value by the December 14 call. Replacement bookings are not cash collected.",
+      "Oracle disclosed an equipment-backed supplier facility of up to $15.7 billion, undrawn at November 30. That is a source of financing, not outstanding debt or an incremental amount to add to its broader vendor-financing plan.",
     ],
     method:
       "Proposed project-level panel of maturities, collateral, lenders, tenant quality and financing spreads; match comparable projects and distinguish debt from undrawn commitments and guarantees.",
     limits:
-      "The coverage example is synthetic. Loan-level data and independent evidence of system-wide contagion are incomplete; a credit crisis is not established.",
+      "The Oracle case supports a funding-timing mechanism, not a conclusion about Oracle’s creditworthiness or systemic contagion. No post-earnings bond or CDS move is verified here. The coverage example is synthetic.",
     sources: [
       {
         label: "Federal Reserve — Governor Barr, November 16",
@@ -126,6 +129,18 @@ const notes: Note[] = [
       {
         label: "Federal Reserve — October FOMC minutes",
         url: "https://www.federalreserve.gov/monetarypolicy/fomcminutes20261028.htm",
+      },
+      {
+        label: "SEC — Oracle Q2 FY2027 earnings release",
+        url: "https://www.sec.gov/Archives/edgar/data/1341439/000119312526495937/orcl-ex99_1.htm",
+      },
+      {
+        label: "Oracle — December 14 earnings call transcript (pp. 3, 11–12)",
+        url: "https://s23.q4cdn.com/440135859/files/content_files/Oracle_Q2_FY2027_Transcript.pdf",
+      },
+      {
+        label: "SEC — Oracle November 30 Form 10-Q",
+        url: "https://www.sec.gov/Archives/edgar/data/1341439/000119312526497485/orcl-20261130.htm",
       },
     ],
   },
